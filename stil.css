@@ -163,6 +163,12 @@ footer .w{display:grid;gap:12px}footer p{max-width:80ch}
 .boks input[type=date]{font:700 17px "Schibsted Grotesk","Grotesk reserve",sans-serif;min-height:46px;padding:0 10px;border:2px solid #8ea3c2;border-radius:8px;background:#fff;color:#0f2140;color-scheme:light}
 .kode{margin-top:16px;font-size:18px;font-weight:600}.kode a{display:inline-block;background:var(--skog);color:var(--gronn);padding:9px 14px 11px;border-radius:10px;font-weight:900;white-space:nowrap;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.kode a:hover{background:#000}
 .tab th[scope=row]{font-weight:600}
+/* stoppeklokka på /erfaringer */
+.tid{display:flex;align-items:baseline;gap:.05em;margin:16px 0 14px;font-size:clamp(104px,42cqi,196px);line-height:.86;letter-spacing:-.05em}
+.tid b{font-weight:900;transform-origin:0 80%}.tid i{font-style:normal;font-variant-numeric:tabular-nums}.tid span{font-size:.28em;font-weight:900;letter-spacing:-.03em}
+.spor{height:30px;border-radius:9px;background:#dbe6f5;overflow:hidden}.spor i{display:block;height:100%;border-radius:9px;background:#0aa557;transform:translateX(calc((var(--x,1) - 1)*100%))}
+.under{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;margin-top:6px;font-weight:700}
+.tab.hurtig{margin-top:0}.tab.hurtig tr:first-child,.tab.hurtig tr:first-child>*{border-top:0;padding-top:0}@media(min-width:600px){.tab.hurtig th{width:44%;vertical-align:middle}}@media(prefers-reduced-motion:reduce){#igjen{display:none}}.tab.hurtig .ja{font-size:clamp(23px,2.5vw,32px);font-weight:900;letter-spacing:-.025em;line-height:1.1}.tab.hurtig small{display:block;margin-top:3px;font-size:15px;color:var(--soft)}
 
 @media(max-width:899px){.fjell .topp{display:none}}
 /* tabeller på mobil: radens navn over, og svarene ved siden av hverandre under. --k er antall svar per rad */

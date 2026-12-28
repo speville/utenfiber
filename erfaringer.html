@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Starlink erfaringer: fart og stabilitet målt i Norge</title>
-<meta name="description" content="Er Starlink bra i Norge? Se målt fart, svartid og brudd fra tre uavhengige kilder, hva nettet holder til, og når det går tregt.">
+<meta name="description" content="Vanlig fart er 60–70 Mbit/s, altså en sang i sekundet. Se målt fart, svartid og brudd i Norge fra tre uavhengige kilder.">
 <link rel="canonical" href="https://utenfiber.no/erfaringer">
 <meta name="robots" content="max-image-preview:large">
 <meta property="og:type" content="article">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Uten fiber">
 <meta property="og:url" content="https://utenfiber.no/erfaringer">
 <meta property="og:title" content="Er Starlink bra i Norge?">
-<meta property="og:description" content="Er Starlink bra i Norge? Se målt fart, svartid og brudd fra tre uavhengige kilder, hva nettet holder til, og når det går tregt.">
+<meta property="og:description" content="Vanlig fart er 60–70 Mbit/s, altså en sang i sekundet. Se målt fart, svartid og brudd i Norge fra tre uavhengige kilder.">
 <meta property="og:image" content="https://utenfiber.no/deling-erfaringer.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap"></noscript>
 <link rel="stylesheet" href="/stil.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Er Starlink bra i Norge?","description":"Er Starlink bra i Norge? Se målt fart, svartid og brudd fra tre uavhengige kilder, hva nettet holder til, og når det går tregt.","image":"https://utenfiber.no/deling-erfaringer.png","datePublished":"2026-12-28","dateModified":"2026-12-28","inLanguage":"nb-NO","mainEntityOfPage":"https://utenfiber.no/erfaringer","author":{"@type":"Organization","name":"Uten fiber","url":"https://utenfiber.no/om"},"publisher":{"@id":"https://utenfiber.no/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Uten fiber","item":"https://utenfiber.no/"},{"@type":"ListItem","position":2,"name":"Fart og stabilitet i Norge"}]},{"@type":"Organization","@id":"https://utenfiber.no/#org","name":"Uten fiber","url":"https://utenfiber.no/","logo":"https://utenfiber.no/ikon-512.png"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Er Starlink bra i Norge?","description":"Vanlig fart er 60–70 Mbit/s, altså en sang i sekundet. Se målt fart, svartid og brudd i Norge fra tre uavhengige kilder.","image":"https://utenfiber.no/deling-erfaringer.png","datePublished":"2026-12-28","dateModified":"2026-12-28","inLanguage":"nb-NO","mainEntityOfPage":"https://utenfiber.no/erfaringer","author":{"@type":"Organization","name":"Uten fiber","url":"https://utenfiber.no/om"},"publisher":{"@id":"https://utenfiber.no/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Uten fiber","item":"https://utenfiber.no/"},{"@type":"ListItem","position":2,"name":"Fart og stabilitet i Norge"}]},{"@type":"Organization","@id":"https://utenfiber.no/#org","name":"Uten fiber","url":"https://utenfiber.no/","logo":"https://utenfiber.no/ikon-512.png"}]}</script>
 </head>
 <body data-state="spar">
 <header class="sky lav">
@@ -54,29 +54,31 @@
 
 <main>
 <section class="spar"><div class="w felt">
-<div class="boks"><h2>Målt i Norge</h2>
-<fieldset><legend class="sr">Hva vil du se?</legend><div class="seg"><label><input type="radio" name="maal" value="ned" checked><span>Fart ned</span></label><label><input type="radio" name="maal" value="opp"><span>Fart opp</span></label><label><input type="radio" name="maal" value="svar"><span>Svartid</span></label></div></fieldset>
-<div class="bars" id="bars"><div class="bar best"><div><span>Hele Norge, 9 211 tester</span><b>67,7 Mbit/s</b></div><i style="width:41.0%"></i><small>M-Lab, november 2026</small></div><div class="bar best"><div><span>Hele Norge, 5 592 tester</span><b>61,4 Mbit/s</b></div><i style="width:37.1%"></i><small>TNET, juli 2026</small></div><div class="bar"><div><span>Ett tak i Oslo, hele året</span><b>165,3 Mbit/s</b></div><i style="width:100.0%"></i><small>Simula, 2025, med abonnement på 200 Mbit/s</small></div></div>
-<p class="kilde" id="hjelp" style="margin:16px 0 0;color:#47597a">Fart ned er det du merker når du ser film og åpner nettsider. Høyere er bedre.</p></div>
-<div><p class="kort">Ja, for de fleste. Vanlig fart er 60⁠–⁠70 Mbit/s, og lange brudd er sjeldne.</p>
+<div class="boks"><h2>Så fort laster du ned</h2>
+<fieldset><legend class="sr">Hva laster du ned?</legend><div class="seg"><label><input type="radio" name="last" value="sang" checked><span>Sang</span></label><label><input type="radio" name="last" value="pod"><span>Podkast</span></label><label><input type="radio" name="last" value="album"><span>Album</span></label></div></fieldset>
+<p class="tid"><b id="sek"><i>1</i>,<i>0</i></b> <span>sek</span></p>
+<div class="spor"><i id="fylt"></i></div>
+<p class="under"><span id="hva">En sang på 3,5 minutter</span><button class="kopl" id="igjen" type="button">Kjør igjen</button></p>
+<p class="kilde" style="margin:10px 0 0;color:#47597a">Klokka går i sanntid og er regnet ut fra 67,7 Mbit/s, den vanlige farten i 9 211 norske tester.</p></div>
+<div><p class="kort">Ja, for de fleste. Vanlig fart er 60⁠–⁠70 Mbit/s, altså en sang i sekundet. Lange brudd er sjeldne.</p>
 <div class="kjop" style="margin-top:22px"><p class="rek"><b>Reklame:</b> dette er vervelenken vår</p>
 <a class="cta" target="_blank" rel="sponsored noopener" href="https://starlink.com/no/residential?referral=RC-DF-14634635-87726-8"><span><b>Se prisen hos deg</b><small>Sjekk adressen hos Starlink og få&nbsp;<span class="bonus" style="display:inline">470</span>&nbsp;kr&nbsp;ekstra</small></span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#04301b"/><path d="M13 24h20M24 14l10 10-10 10" fill="none" stroke="#ffe135" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></div>
 </div></section>
 
-<section class="bol"><div class="w"><h2>Hva holder det til?</h2>
-<table class="tab" role="table" style="--k:2"><thead role="rowgroup"><tr role="row"><td role="cell"></td><th scope="col" role="columnheader">Krever</th><th scope="col" role="columnheader">Med vanlig Starlink-fart</th></tr></thead><tbody role="rowgroup">
-<tr role="row"><th scope="row" role="rowheader">Film i 4K</th><td role="cell">15 Mbit/s per skjerm</td><td role="cell"><span class="ja">Ja</span>, på fire skjermer samtidig</td></tr>
-<tr role="row"><th scope="row" role="rowheader">Videomøte i full HD</th><td role="cell">3,8 Mbit/s opp</td><td role="cell"><span class="ja">Ja.</span> To samtidig blir trangt</td></tr>
-<tr role="row"><th scope="row" role="rowheader">Spill på nett</th><td role="cell">Lav svartid</td><td role="cell"><span class="ja">Ja</span>, de fleste. Svartiden er 50⁠–⁠60 ms, og den er lavere på fiber</td></tr>
-<tr role="row"><th scope="row" role="rowheader">Laste ned en film</th><td role="cell">4 GB</td><td role="cell">Tar rundt 8 minutter</td></tr>
-<tr role="row"><th scope="row" role="rowheader">Sende ti bilder til familien</th><td role="cell">30 MB</td><td role="cell">Tar rundt et halvt minutt</td></tr>
+<section class="bol"><div class="w two"><h2>Hva holder det til?</h2>
+<div><table class="tab hurtig" role="table" style="--k:1"><tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">Film i 4K</th><td role="cell"><span class="ja">Fire skjermer samtidig</span></td></tr>
+<tr role="row"><th scope="row" role="rowheader">Laste ned en podkast</th><td role="cell"><span class="ja">5 sekunder</span></td></tr>
+<tr role="row"><th scope="row" role="rowheader">Laste ned et album</th><td role="cell"><span class="ja">10 sekunder</span></td></tr>
+<tr role="row"><th scope="row" role="rowheader">Videomøte i full HD</th><td role="cell"><span class="ja">Ja</span></td></tr>
+<tr role="row"><th scope="row" role="rowheader">Spill på nett</th><td role="cell"><span class="ja">Ja, de fleste</span><small>Svartiden er 50⁠–⁠60 ms. Den er lavere på fiber</small></td></tr>
 </tbody></table>
-<p class="kilde">Regnet ut med 67,7 Mbit/s ned og 6,8 Mbit/s opp. Kravene er fra <a target="_blank" rel="noopener" href="https://help.netflix.com/en/node/306">Netflix</a> og <a target="_blank" rel="noopener" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0060748">Zoom</a>.</p></div></section>
+<p class="kilde">Regnet ut med 67,7 Mbit/s ned og 6,8 Mbit/s opp. <a target="_blank" rel="noopener" href="https://help.netflix.com/en/node/306">Netflix</a> krever 15 Mbit/s per skjerm for 4K, og <a target="_blank" rel="noopener" href="https://support.zoom.com/hc/en/article?id=zm_kb&amp;sysparm_article=KB0060748">Zoom</a> 3,8 Mbit/s opp for full HD. Podkasten er på én time og albumet på ti sanger, i kvaliteten til <a target="_blank" rel="noopener" href="https://support.spotify.com/no-nb/article/audio-quality/">Spotify</a>.</p></div></div></section>
 
 <section class="bol pale"><div class="w"><h2>Dette kan du irritere deg over</h2><div class="sp tre">
 <div><h3>Tregere på kvelden</h3><p>Farten falt tydelig mellom klokka 20 og 21 i målingene til Simula, og den steg igjen tidlig om morgenen.</p></div>
 <div><h3>Korte brudd</h3><p>Hos Simula var forbindelsen borte i 15 sekunder eller mer 485 ganger i 2025, altså litt over én gang om dagen. Bare åtte brudd varte i fem minutter eller lenger. I 2024 var det 25.</p></div>
-<div><h3>Treg opplasting</h3><p>6⁠–⁠7 Mbit/s er vanlig. Det holder til videomøter, men store sikkerhetskopier bør gå om natten.</p></div>
+<div><h3>To videomøter samtidig</h3><p>Opplastingen er vanligvis 6⁠–⁠7 Mbit/s. Ett møte i full HD går fint, men to samtidig kan bli trangt. La store sikkerhetskopier gå om natten.</p></div>
 <div><h3>Store forskjeller</h3><p>En av ti norske tester viste 5,3 Mbit/s eller mindre. En av ti viste 132,7 eller mer.</p></div>
 <div><h3>Kraftige solstormer</h3><p>I slutten av oktober 2025 ble Starlink hardt rammet av en solstorm, og det tok flere dager før alt var normalt. Ha mobildata i reserve. <a target="_blank" rel="noopener" href="https://www.simula.no/about/news/ny-rapport-norske-mobilnett-i-2025">Simula om stormen</a>.</p></div>
 <div><h3>Trær i veien</h3><p>Et tre i kanten av synsfeltet kan gi korte brudd. Bruk hindringssjekken i Starlink-appen før du bestiller.</p></div>
@@ -124,10 +126,12 @@
 <script src="/felles.js"></script>
 <script>
 {
-const D={ned:[[67.7,61.4,165.3],'Mbit/s','Fart ned er det du merker når du ser film og åpner nettsider. Høyere er bedre.'],opp:[[6.8,6.4,15.8],'Mbit/s','Fart opp er det du merker når du sender bilder og har videomøter. Høyere er bedre.'],svar:[[51,53,60],'ms','Svartid er hvor lenge du venter på svar fra nettet. Lavere er bedre.']},
-N=[['Hele Norge, 9 211 tester','M-Lab, november 2026',1],['Hele Norge, 5 592 tester','TNET, juli 2026',1],['Ett tak i Oslo, hele året','Simula, 2025, med abonnement på 200 Mbit/s',0]];
-const tegn=()=>{const [v,e,h]=D[document.querySelector('[name=maal]:checked').value];stolper('bars',N.map(([n,t,b],i)=>[n,v[i],t,b]),x=>x.toLocaleString('nb-NO')+' '+e);$('hjelp').textContent=h};
-document.addEventListener('input',tegn);tegn();
+const T={sang:[210*320,'En sang på 3,5 minutter'],pod:[3600*96,'En podkast på én time'],album:[2100*320,'Et album med ti sanger']}, FART=67.7;
+const rolig=matchMedia('(prefers-reduced-motion:reduce)').matches;let nr=0;
+const vis=(s,x)=>{const [a,b]=(s*x).toFixed(1).split('.'),i=$('sek').children;i[0].textContent=a;i[1].textContent=b;$('fylt').style.setProperty('--x',x)};
+const kjor=()=>{const [kbit,navn]=T[document.querySelector('[name=last]:checked').value],s=kbit/1000/FART,min=++nr;$('hva').textContent=navn;if(rolig)return vis(s,1);
+const t0=performance.now(),steg=t=>{if(min!==nr)return;const x=Math.min(1,Math.max(0,(t-t0)/1000/s));vis(s,x);if(x<1)requestAnimationFrame(steg);else $('sek').animate([{transform:'scale(1.06)'},{transform:'none'}],{duration:240,easing:'ease-out'})};vis(s,0);requestAnimationFrame(steg)};
+alle('[name=last]',e=>e.addEventListener('change',kjor));$('igjen').addEventListener('click',kjor);kjor();
 }
 </script>
 </body>
