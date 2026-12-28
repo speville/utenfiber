@@ -1,8 +1,11 @@
+@font-face{font-family:"Grotesk reserve";font-weight:400 599;src:local("Arial"),local("Roboto");size-adjust:103.2%;ascent-override:95%;descent-override:25.2%;line-gap-override:0%}
+@font-face{font-family:"Grotesk reserve";font-weight:600 799;src:local("Arial Bold"),local("Roboto Bold");size-adjust:101%;ascent-override:97%;descent-override:25.7%;line-gap-override:0%}
+@font-face{font-family:"Grotesk reserve";font-weight:800 900;src:local("Arial Bold"),local("Roboto Bold");size-adjust:105.5%;ascent-override:92.9%;descent-override:24.6%;line-gap-override:0%}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1a33);--ink:light-dark(#0f2140,#eef3fb);--soft:light-dark(#47597a,#b4c2da);--line:light-dark(#cdd8e9,#2f4268);--pale:light-dark(#e4edfb,#16264a);--sno:light-dark(#fff,#e9f0fc);--gronn:#19d275;--skog:#04301b;--felt:var(--gronn);--fink:var(--skog);--fb:#0866ff;--pct:.63}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Schibsted Grotesk","Grotesk reserve",system-ui,sans-serif;overflow-x:clip}
 body[data-state=nei]{--felt:#cddaf1;--fink:#0f2140}
 h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.022em;line-height:1.04;text-wrap:balance}
 h1{font-size:clamp(30px,min(9vw,24px + 2.6vw),56px);max-width:12ch}
@@ -45,7 +48,7 @@ fieldset{border:0;margin:0;padding:0}
 .seg input:focus-visible+span{outline:3px solid #0b57d0;outline-offset:2px}
 .linje{display:flex;align-items:baseline;gap:8px}
 .linje label{margin-right:auto}
-.linje input{font:900 32px/1 "Schibsted Grotesk",sans-serif;letter-spacing:-.02em;width:4.3ch;padding:2px 4px;text-align:right;color:var(--skog);background:#d9f8e7;border:0;border-bottom:3px solid var(--skog);border-radius:6px 6px 0 0;appearance:textfield;-moz-appearance:textfield}
+.linje input{font:900 32px/1 "Schibsted Grotesk","Grotesk reserve",sans-serif;letter-spacing:-.02em;width:4.3ch;padding:2px 4px;text-align:right;color:var(--skog);background:#d9f8e7;border:0;border-bottom:3px solid var(--skog);border-radius:6px 6px 0 0;appearance:textfield;-moz-appearance:textfield}
 input::-webkit-inner-spin-button{appearance:none;margin:0}
 input[type=range]{--r:.5;-webkit-appearance:none;appearance:none;display:block;width:100%;height:46px;margin:0;background:none;cursor:grab}
 input[type=range]:active{cursor:grabbing}
@@ -82,7 +85,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 .cta small{font-size:clamp(16px,2.9cqi,21px);font-weight:700;line-height:1.25;text-wrap:balance}
 .cta svg{flex:none;width:clamp(50px,10cqi,76px);height:auto;animation:dytt .5s 1.3s 3 cubic-bezier(.3,0,.3,1)}
 @keyframes dytt{50%{transform:translateX(9px)}}
-.kopl{font:600 15px "Schibsted Grotesk",sans-serif;min-height:44px;padding:0;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.kopl{font:600 15px "Schibsted Grotesk","Grotesk reserve",sans-serif;min-height:44px;padding:0;border:0;background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
 .fine{font-size:15px;line-height:1.45}.fine+.fine{margin-top:8px}
 
 /* resten */
@@ -93,7 +96,7 @@ section{scroll-margin-top:12px}
 .liste li{padding-block:13px;border-top:1px solid var(--line)}
 .bars{display:grid;gap:20px;margin-top:20px}
 .bar div{display:flex;justify-content:space-between;gap:2px 12px;flex-wrap:wrap;font-weight:600}
-.bar b{font-weight:900;font-variant-numeric:tabular-nums}
+.bar b{font-weight:900}
 .bar i{display:block;height:24px;min-width:4px;margin:6px 0 4px;border-radius:0 6px 6px 0;background:light-dark(#a9bddd,#4a669a);transition:width .4s}
 .bar.best i{background:light-dark(#0aa557,#19d275)}.bar.now i{background:var(--ink)}
 .bar small{color:var(--soft);font-size:15px}
@@ -103,11 +106,11 @@ summary::-webkit-details-marker{display:none}
 summary::before{content:"";width:9px;height:9px;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px);flex:none}
 details[open]>summary::before{transform:rotate(225deg) translate(-2px,-2px)}
 .valg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px 16px;align-items:end;padding-block:4px 12px;font-weight:600}
-.valg input[type=number]{font:700 17px "Schibsted Grotesk",sans-serif;width:100%;min-height:46px;margin-top:4px;padding:0 12px;border:2px solid light-dark(#8ea3c2,#5b78ad);border-radius:8px;background:var(--bg);color:var(--ink)}
+.valg input[type=number]{font:700 17px "Schibsted Grotesk","Grotesk reserve",sans-serif;width:100%;min-height:46px;margin-top:4px;padding:0 12px;border:2px solid light-dark(#8ea3c2,#5b78ad);border-radius:8px;background:var(--bg);color:var(--ink)}
 .valg .fine{grid-column:1/-1;font-weight:400;color:var(--soft)}
 .chk{grid-column:1/-1;display:flex;gap:10px;align-items:center;min-height:46px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:light-dark(#0a7a42,#19d275);flex:none}
 /* svarssidene */
-.lev{display:block;width:100%;min-height:44px;margin:0 0 10px;padding:0 38px 0 12px;font:600 16px "Schibsted Grotesk",sans-serif;color:inherit;border:0;border-radius:10px;cursor:pointer;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;background:#e6eef9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%230f2140' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 2 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+.lev{display:block;width:100%;min-height:44px;margin:0 0 10px;padding:0 38px 0 12px;font:600 16px "Schibsted Grotesk","Grotesk reserve",sans-serif;color:inherit;border:0;border-radius:10px;cursor:pointer;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;background:#e6eef9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%230f2140' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2 2 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
 .veier{list-style:none;margin:24px 0 40px;padding:0;display:grid;gap:0 clamp(36px,6vw,88px)}
 .veier a{display:flex;justify-content:space-between;align-items:center;gap:18px;height:100%;padding:18px 0 20px;border-top:3px solid var(--ink);text-decoration:none;font-weight:900;font-size:clamp(20px,2vw,25px);line-height:1.15;letter-spacing:-.018em}
 .veier small{display:block;margin-top:5px;font-weight:400;font-size:16px;line-height:1.4;letter-spacing:0;color:var(--soft)}
@@ -115,8 +118,8 @@ details[open]>summary::before{transform:rotate(225deg) translate(-2px,-2px)}
 .kort{max-width:24ch;font-size:clamp(25px,3.4vw,42px);font-weight:900;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
 .spar .felt{display:grid;grid-template-columns:minmax(0,1fr);gap:26px clamp(32px,5vw,72px);align-items:center;padding-top:clamp(12px,2vw,26px)}
 .boks{container-type:inline-size;background:#fff;color:#0f2140;border-radius:18px;padding:18px 20px 20px;box-shadow:0 7px 0 color-mix(in srgb,var(--felt),#00361d 22%)}
-.boks h2{font-size:24px;line-height:1.15}.boks label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;font-size:18px}.boks label{white-space:nowrap}.boks output{font-weight:900;font-size:clamp(19px,8cqi,30px);letter-spacing:-.02em;white-space:nowrap}
-.seg.to{grid-template-columns:repeat(2,minmax(0,1fr))}.boks .seg{grid-template-columns:repeat(3,minmax(0,1fr))}.boks .seg.to{grid-template-columns:repeat(2,minmax(0,1fr))}.boks .seg label{display:block}.boks .seg span{place-items:center;font-size:17px}
+.boks h2{font-size:24px;line-height:1.15}.boks h2+fieldset{margin-top:14px}.boks label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;font-size:18px}.boks label{white-space:nowrap;flex-wrap:wrap}.boks output{font-weight:900;font-size:clamp(19px,8cqi,30px);letter-spacing:-.02em;white-space:nowrap}
+.seg.to{grid-template-columns:repeat(2,minmax(0,1fr))}.boks .seg{grid-template-columns:repeat(3,minmax(0,1fr))}.boks .seg.to{grid-template-columns:repeat(2,minmax(0,1fr))}.boks .seg label{display:block;white-space:normal}.boks .seg span{place-items:center;font-size:clamp(13px,4.5cqi,17px)}
 .boks .bars{margin-top:12px;gap:14px}.boks .bar i{background:#a9bddd}.boks .bar.best i{background:#0aa557}.boks .bar small{color:#47597a}
 .trinn{counter-reset:t;list-style:none;margin:0;padding:0;display:grid;gap:34px}
 .trinn>li{counter-increment:t;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 18px}
@@ -132,7 +135,7 @@ details[open]>summary::before{transform:rotate(225deg) translate(-2px,-2px)}
 .sp{display:grid;gap:30px clamp(36px,6vw,88px);margin-top:26px}.sp h3{margin-bottom:7px}
 .kilde{margin-top:22px;font-size:15px;color:var(--soft);max-width:78ch}
 .tegn{width:100%;height:auto;border-radius:18px;display:block}
-.b{font:700 17px "Schibsted Grotesk",sans-serif;min-height:50px;padding:0 20px;border-radius:10px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+.b{font:700 17px "Schibsted Grotesk","Grotesk reserve",sans-serif;min-height:50px;padding:0 20px;border-radius:10px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
 .pale{background:var(--pale)}
 .feller{list-style:none;margin:30px 0 38px;padding:0;display:grid;gap:28px 40px}
 .feller li{display:grid;gap:8px;align-content:start}
@@ -151,8 +154,18 @@ footer .w{display:grid;gap:12px}footer p{max-width:80ch}
 .fast a{flex:1;max-width:560px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 14px;border-radius:14px;background:#ffe135;color:var(--skog);font-size:clamp(20px,5.9vw,28px);font-weight:900;letter-spacing:-.03em;line-height:1;text-decoration:none;white-space:nowrap}
 .fast svg{width:26px;height:26px;flex:none}
 
+/* alle svar i bunnen, datofelt og kode */
+.alle{display:block;padding:0}.alle ul{list-style:none;margin:0 0 14px;padding:0 0 22px;border-bottom:1px solid #2f4268;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,155px),1fr));gap:8px 24px}@media(min-width:700px){.alle ul{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:0 24px}}
+.alle a{display:flex;align-items:center;min-height:44px;font-size:17px;font-weight:700;line-height:1.2;text-decoration:none;color:#fff}.alle a:hover{text-decoration:underline}
+.boks input[type=date]{font:700 17px "Schibsted Grotesk","Grotesk reserve",sans-serif;min-height:46px;padding:0 10px;border:2px solid #8ea3c2;border-radius:8px;background:#fff;color:#0f2140;color-scheme:light}
+.kode{margin-top:16px;font-size:18px;font-weight:600}.kode b{display:inline-block;background:var(--skog);color:var(--gronn);padding:2px 10px 4px;border-radius:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tab th[scope=row]{font-weight:600}
+
 @media(max-width:899px){.fjell .topp{display:none}}
-@media(max-width:599px){.tab{font-size:16px}.tab th,.tab td{padding-right:10px}.lav h1{max-width:12ch}.lav .w{min-height:214px!important}.lav .hus{width:132px}}
+/* tabeller på mobil: radens navn over, og svarene ved siden av hverandre under. --k er antall svar per rad */
+@media(max-width:599px){.tab{font-size:16px}.tab,.tab thead,.tab tbody{display:block}.tab tr{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:4px 16px;padding:13px 0;border-top:1px solid var(--line)}
+.tab thead tr{border:0;padding-top:0}.tab thead td{display:none}.tab th,.tab td{border:0;padding:0;overflow-wrap:break-word;hyphens:auto}.tab thead th{font-size:16px}.tab tbody th{grid-column:1/-1;width:auto}.tab.pris tr{grid-template-columns:78px minmax(0,1fr)}
+.lav h1{max-width:12ch}.lav .w{min-height:214px!important}.lav .hus{width:132px}}
 @media(max-width:599px){.sat,.sky p span{display:none}.sky p{max-width:46%;line-height:1.3}.au{left:36%;width:84%}.sky .w{min-height:234px}nav{padding-block:8px}nav b{font-size:21px}nav .fb{font-size:15px;padding:0 13px 0 8px;gap:7px}}
 /* mobil: beløpet og den store knappen først, kalkulatoren rett under */
 @media(max-width:599px){#spar .res,#spar .handle{display:contents}#spar .svar{order:1}#spar .rek{order:2;margin:-4px 0 -12px}#spar .cta{order:3;margin-bottom:8px}#spar .inn{order:4}#spar .kvitt{order:5;margin-bottom:0}#lan{order:6}#spar .kopl{order:7;margin-top:-12px}#spar .vent{order:8}header:not(.lav) .w p{display:none}header:not(.lav) .w{min-height:208px}header:not(.lav) .hus{width:132px}header:not(.lav) h1{font-size:clamp(27px,8.2vw,40px)}
@@ -166,9 +179,9 @@ footer .w{display:grid;gap:12px}footer p{max-width:80ch}
 [data-state=nei] .vent{display:none}
 .inn{grid-template-columns:minmax(0,1fr);padding:22px 22px 12px;gap:18px}
 .seg{grid-template-columns:minmax(0,1fr)}.seg span{place-items:center start;padding:4px 18px;font-size:18px}
-.spar .jevn{grid-template:auto/minmax(0,5fr) minmax(0,7fr)}.linje{flex-wrap:wrap;gap:4px 10px}.linje label{flex-basis:100%}.linje input{font-size:52px}
+.spar .felt{grid-template:auto/minmax(0,6fr) minmax(0,7fr)}.spar .jevn{grid-template:auto/minmax(0,5fr) minmax(0,7fr)}.linje{flex-wrap:wrap;gap:4px 10px}.linje label{flex-basis:100%}.linje input{font-size:52px}
 .tap{margin-top:0}}
-@media(min-width:1200px){.fjell{height:40%}.sky .w{min-height:clamp(236px,33vh,330px)}.sky h1,.sky p{max-width:none}.sky h1{margin-top:clamp(2px,2.4vh,26px)}}
+@media(min-width:1200px){.fjell{height:40%}.sky .w{min-height:clamp(236px,33vh,330px)}.sky h1,.sky p{max-width:none}.sky h1{margin-top:clamp(2px,2.4vh,26px)}.lav h1{max-width:calc(100% - 370px)}}
 @media(min-width:900px) and (max-height:820px){.sat,.sky p{display:none}.lapp{font-size:56px}.du{font-size:38px}.seg span{min-height:46px}.inn{padding-top:16px;gap:10px}.cta{min-height:112px}}
 @media(min-width:900px) and (max-height:700px){header:not(.lav) .w{min-height:190px!important}header:not(.lav) .hus{width:190px}header:not(.lav) nav{padding-block:8px 4px}header:not(.lav) h1{font-size:44px;max-width:none;margin-top:2px}#spar .cta{min-height:104px}#spar .handle{margin-top:10px}.spar>.w{row-gap:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

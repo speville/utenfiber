@@ -6,24 +6,30 @@ const KONTAKT = '';      // navn, adresse og e-post, vises nederst
 const PRIS = {b100:370, b200:585, bmax:850, r100:505, rub:1065};   // kr per måned, sjekket i kassen 28. desember 2026
 const FRAKT = 277;       // kr
 const VENT = 55;         // kr per måned i ventemodus, uoffisielt
-// Tilbud på Mini-antennen. Vises i 14 dager etter at du sist sjekket prisen (ÅÅÅÅ-MM-DD).
-const MINI = {vanlig:2855, tilbud:1998.5, sjekket:'2026-12-28'};
+// Tilbud på Mini-antennen. Etter siste dag går hele siden tilbake til vanlig pris av seg selv (ÅÅÅÅ-MM-DD).
+const MINI = {vanlig:2855, tilbud:1998.5, til:'2026-12-31', sjekket:'2026-12-28'};
 // Kampanje på Bolig for nye kunder. Slår seg av selv etter siste dag.
 const KAMPANJE = {navn:'Juletilbud', til:'2026-12-26', rabatt:0.5, md:6};
 // ===============================================
 const $=i=>document.getElementById(i), alle=(s,f)=>document.querySelectorAll(s).forEach(f);
 const tall=n=>Math.round(n).toLocaleString('nb-NO'), kr=n=>tall(n)+'\u00a0kr', krx=n=>n.toLocaleString('nb-NO',{minimumFractionDigits:n%1?2:0})+'\u00a0kr';
-const IDAG=new Date().toLocaleDateString('sv-SE'), MINIPAA=(d=>d>=0&&d<=14)(Math.round((Date.parse(IDAG)-Date.parse(MINI.sjekket))/864e5)), SETT=MINIPAA?MINI.tilbud:MINI.vanlig;
+const IDAG=new Date().toLocaleDateString('sv-SE'), MINIPAA=IDAG<=MINI.til, SETT=MINIPAA?MINI.tilbud:MINI.vanlig;
 const fyll=(e,v)=>e.style.setProperty('--r',Math.min(1,Math.max(0,(v-e.min)/(e.max-e.min))));
 
+const igjen=til=>{const n=Math.round((Date.parse(til)-Date.parse(IDAG))/864e5);return n<1?'I dag er siste dag':n===1?'I morgen er siste dag':`Det er ${n} dager igjen`};
 const lenke=side=>`https://starlink.com/no/${side}?referral=${VERVEKODE}`;
 
 // koden vår på alle lenker til Starlink
 alle('a[href*="starlink.com"]',e=>{const u=new URL(e.href);u.searchParams.set('referral',VERVEKODE);e.href=u});
 alle('.bonus',e=>e.textContent=tall(BONUS));
 alle('.sett',e=>e.textContent=krx(SETT));
+// tilbud med dato: data-til skjules etter dagen, data-fra vises fra dagen. data-mini er det som legges til prisen på Mini
+alle('[data-til]',e=>e.hidden=IDAG>e.dataset.til);
+alle('[data-fra]',e=>e.hidden=IDAG<e.dataset.fra);
+alle('[data-mini]',e=>e.textContent=krx(SETT+ +e.dataset.mini));
 alle('.fb',e=>{if(GRUPPE)e.href=GRUPPE;else e.querySelector('span').textContent='Gruppen åpner snart'});
 if(KONTAKT&&$('eier'))$('eier').textContent='Ansvarlig for siden: '+KONTAKT;
+if(KONTAKT&&$('kontakt')){$('kontakt').hidden=false;$('kontakttekst').textContent=KONTAKT}
 
 // en knapp skal alltid være synlig: linjen nederst vises når ingen av de store er det
 const synlig=new Set();let sett1=false;
@@ -35,9 +41,12 @@ alle('.cta,.grp .fb,footer',e=>oye.observe(e));
 async function kopier(knapp,tekst,ferdig='Kopiert'){const t=knapp.textContent;let ok=1;try{await navigator.clipboard.writeText(tekst)}catch{ok=0}knapp.textContent=ok?ferdig:'Kunne ikke kopiere';setTimeout(()=>knapp.textContent=t,2200)}
 alle('[data-kopi]',k=>k.addEventListener('click',()=>k.dataset.kopi?kopier(k,$(k.dataset.kopi).textContent.trim()):kopier(k,document.querySelector('.cta').href,'Lenken er kopiert')));
 
+// stolper: [navn, beløp, liten tekst, best]
+const stolper=(id,rader,f=kr)=>{const m=Math.max(...rader.map(r=>r[1]));$(id).innerHTML=rader.map(([n,v,t,b])=>`<div class="bar${b?' best':''}"><div><span>${n}</span><b>${f(v)}</b></div><i style="width:${v/m*100}%"></i><small>${t}</small></div>`).join('')};
+
 // nordlyset
 if($('au')){let a='';for(let x=250;x<1600;x+=12){const y=196+44*Math.sin(x/168)+17*Math.sin(x/57),h=105+62*Math.sin(x/93+1)+26*Math.sin(x/17),o=Math.min(1,(x-250)/620)*(.3+.6*(.5+.5*Math.sin(x/131+2)));a+=`<rect x="${x}" y="${(y-h).toFixed(1)}" width="12.7" height="${h.toFixed(1)}" opacity="${o.toFixed(2)}"/>`}$('au').innerHTML=a}
 
 // teksten i de gule knappene krymper hvis den ikke får plass
 function passKnapp(){alle('.cta b',b=>{b.style.fontSize='';const plass=b.parentNode.clientWidth,trenger=b.scrollWidth;if(trenger>plass)b.style.fontSize=parseFloat(getComputedStyle(b).fontSize)*plass/trenger*.98+'px'})}
-const knapper=new ResizeObserver(passKnapp);alle('.cta',e=>knapper.observe(e));document.fonts?.ready.then(passKnapp);
+const knapper=new ResizeObserver(()=>requestAnimationFrame(passKnapp));alle('.cta',e=>knapper.observe(e));document.fonts?.ready.then(passKnapp);
