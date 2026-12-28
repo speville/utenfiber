@@ -148,20 +148,13 @@
 <script>
 {
 const mini=MINIPAA, aktiv=IDAG<=KAMPANJE.til;
-const rolig=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const std={sted:'hjem',naa:{hjem:1000,hytte:500,tur:500},mnd:5,aar:1,vent:VENT,sett:null,fib:false};
 let d=std; try{d={...std,...JSON.parse(localStorage.getItem('utenfiber3')||'{}')}}catch{}
 // lenker som ?sted=hytte&pris=600 åpner kalkulatoren ferdig utfylt
 const q=new URLSearchParams(location.search);if(std.naa[q.get('sted')])d.sted=q.get('sted');if(+q.get('pris')>0)d.naa={...d.naa,[d.sted]:Math.min(5000,+q.get('pris'))};
 
-// det store tallet teller opp når du endrer noe, og fyller bredden. Bredden regnes ut fra sifrene i skrifttypen, så tallet ikke hopper når den er lastet
-let vis=0,maalet=0,raf=0,slutt=0,erTall=true;
-const skriv=()=>{if(erTall)$('tall').textContent=tall(vis)};
-function tell(t){maalet=t;cancelAnimationFrame(raf);clearTimeout(slutt);
-  const ferdig=()=>{cancelAnimationFrame(raf);vis=maalet;skriv()};
-  if(rolig||!vis)return ferdig();
-  const steg=()=>{vis+=(maalet-vis)*.16;if(Math.abs(maalet-vis)<1)return ferdig();skriv();raf=requestAnimationFrame(steg)};
-  raf=requestAnimationFrame(steg);slutt=setTimeout(ferdig,1000)}
+// det store tallet svarer i samme øyeblikk. Bredden regnes ut fra sifrene i skrifttypen, så tallet ikke hopper når den er lastet
+let erTall=true;
 const EM=[.613,.397,.574,.582,.633,.604,.592,.573,.609,.595];
 function pass(t){$('kr').style.setProperty('--m',(erTall?[...tall(t)].reduce((a,c)=>a+(EM[c]??.121),.541):$('mal').getBoundingClientRect().width/100||3).toFixed(3))}
 
@@ -188,7 +181,7 @@ function tegn(){
   erTall=typeof stor==='number';$('kr').classList.toggle('ord',!erTall);$('mal').classList.toggle('ord',!erTall);$('enh').hidden=!erTall;
   $('du').textContent=du;$('med').textContent=med;
   $('mal').textContent=erTall?'':stor;pass(stor);
-  if(erTall)tell(stor);else{cancelAnimationFrame(raf);clearTimeout(slutt);$('tall').textContent=stor}
+  $('tall').textContent=erTall?tall(stor):stor;
   $('lapp').hidden=$('tap').hidden=!ok;
   if(ok){$('lapp').textContent=`−${pst}\u00a0%`;
     $('tap').innerHTML=`Hver måned du venter, koster deg ${b.kjop||aktiv?'i snitt ':''}<b>${kr(diff/12/y)}</b>`;
@@ -215,12 +208,15 @@ function tegn(){
 const pris=()=>{$('naa').value=$('naar').value=d.naa[d.sted];if(d.sted==='hjem'){$('lev').value=d.naa.hjem;if(!$('lev').value)$('lev').value=''}};
 document.querySelector(`[name=sted][value="${d.sted}"]`).checked=true;pris();
 $('mnd').value=d.mnd;$('aar').value=d.aar;$('vent').value=d.vent;$('sett').value=d.sett??SETT;$('fib').checked=d.fib;
-document.addEventListener('input',({target:t})=>{if(t.name==='sted'){d.sted=t.value;pris()}else if(t===$('lev')){if(t.value)$('naa').value=$('naar').value=t.value}else if(t===$('naar')||t===$('naa')){$('lev').value='';if(t===$('naar'))$('naa').value=t.value;else $('naar').value=t.value||200}tegn()});
+document.addEventListener('input',({target:t})=>{if(t.name==='sted'){d.sted=t.value;pris()}else if(t===$('lev')){if(t.value)$('naa').value=$('naar').value=t.value}else if(t===$('naar')||t===$('naa')){$('lev').value='';if(t===$('naar'))$('naa').value=t.value;else $('naar').value=t.value||200}tegn();if(t.name==='sted'||t===$('lev'))jubel(1)});
+// mynter når du velger noe eller slipper glideren, og én gang når siden åpner
+const jubel=trykk=>{if(document.body.dataset.state==='spar')smell($('kr'),'mynt',trykk)};
+document.addEventListener('change',({target:t})=>{if(t.type==='range'||t===$('naa'))jubel(1)});
 $('f').addEventListener('submit',e=>e.preventDefault());
 const del=navigator.share&&matchMedia('(pointer:coarse)').matches, kopTxt=del?'Del regnestykket':'Kopier regnestykket';$('kop').textContent=kopTxt;
 $('kop').addEventListener('click',async()=>{if(del)try{return await navigator.share({text:delt})}catch(e){if(e.name==='AbortError')return}
   let ok=1;try{await navigator.clipboard.writeText(delt)}catch{ok=0}$('kop').textContent=ok?'Kopiert':'Kunne ikke kopiere';setTimeout(()=>$('kop').textContent=kopTxt,1800)});
-tegn();
+tegn();document.prerendering?document.addEventListener('prerenderingchange',()=>jubel(),{once:true}):jubel();
 document.fonts?.ready.then(()=>{if(!erTall)pass()});
 }
 </script>
