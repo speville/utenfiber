@@ -27,7 +27,7 @@ alle('.sett',e=>e.textContent=krx(SETT));
 alle('[data-til]',e=>e.hidden=IDAG>e.dataset.til);
 alle('[data-fra]',e=>e.hidden=IDAG<e.dataset.fra);
 alle('[data-mini]',e=>e.textContent=krx(SETT+ +e.dataset.mini));
-alle('.fb',e=>{if(GRUPPE)e.href=GRUPPE;else e.querySelector('span').textContent='Gruppen åpner snart'});
+alle('.fb',e=>{if(!GRUPPE||e.href)return;const a=document.createElement('a');a.className='fb';a.href=GRUPPE;a.target='_blank';a.rel='noopener';a.append(...e.childNodes);a.querySelector('span').textContent='Bli med i gruppen';e.replaceWith(a)});
 if(KONTAKT&&$('eier'))$('eier').textContent='Ansvarlig for siden: '+KONTAKT;
 if(KONTAKT&&$('kontakt')){$('kontakt').hidden=false;$('kontakttekst').textContent=KONTAKT}
 

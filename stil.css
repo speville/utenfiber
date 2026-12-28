@@ -25,7 +25,8 @@ p{margin:0;max-width:62ch}a{color:inherit}
 .kant .f{fill:var(--felt);transition:fill .5s}.kant .s{fill:color-mix(in srgb,var(--felt),#00361d 22%);transition:fill .5s}
 .hus{right:max(10px,50% - 600px);bottom:calc(var(--k)*.16);width:clamp(164px,27vw,330px);height:auto}
 .lav h1{max-width:17ch}.lav p{max-width:34ch}
-.sky .w{display:flex;flex-direction:column;min-height:clamp(256px,27vw,352px)}
+/* luften nederst holder teksten unna snøen, så toppen vokser når overskriften er lang */
+.sky .w{display:flex;flex-direction:column;min-height:clamp(256px,27vw,352px);padding-bottom:calc(var(--k)*.88 + 10px)}
 nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:12px}
 nav b a{text-decoration:none}
 nav b{font-size:23px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
@@ -59,9 +60,11 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bac
 
 .svar{container-type:inline-size}
 .du{font-size:clamp(30px,5.4cqi,46px);font-weight:900;letter-spacing:-.03em;line-height:1}
-.kr{font-size:clamp(90px,21cqi,240px);font-weight:900;letter-spacing:-.055em;line-height:.86;white-space:nowrap;margin:.02em 0 .07em -.012em;max-width:none;width:max-content}
+/* --m er bredden på tallet i em, --tak den største størrelsen */
+.kr{--tak:clamp(140px,25vh,250px);font-size:min(calc(99.5cqi/var(--m,3.04)),var(--tak));font-weight:900;letter-spacing:-.055em;line-height:.86;white-space:nowrap;margin:.02em 0 .07em -.012em;max-width:none;width:max-content}
 .kr small{font-size:.44em;letter-spacing:-.04em;margin-left:.16em}
-.ord{letter-spacing:-.04em;word-spacing:.05em;line-height:1.04}
+.kr.ord{--tak:170px;letter-spacing:-.04em;word-spacing:.05em;line-height:1.04}
+@container (max-width:559.98px){.kr{--tak:150px}.kr.ord{--tak:90px}}
 #mal{position:absolute;visibility:hidden;font-size:100px}
 .med{font-size:clamp(17px,2.5cqi,21px);font-weight:600;line-height:1.35}
 .topp2{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:clamp(4px,1.4cqi,12px)}
@@ -117,7 +120,7 @@ details[open]>summary::before{transform:rotate(225deg) translate(-2px,-2px)}
 .veier svg{flex:none;width:34px;height:34px;transition:transform .15s}.veier a:hover svg{transform:translateX(5px)}
 .kort{max-width:24ch;font-size:clamp(25px,3.4vw,42px);font-weight:900;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
 .spar .felt{display:grid;grid-template-columns:minmax(0,1fr);gap:26px clamp(32px,5vw,72px);align-items:center;padding-top:clamp(12px,2vw,26px)}
-.boks{container-type:inline-size;background:#fff;color:#0f2140;border-radius:18px;padding:18px 20px 20px;box-shadow:0 7px 0 color-mix(in srgb,var(--felt),#00361d 22%)}
+.bol .boks{border:1.5px solid light-dark(#cdd8e9,#0000)}.boks{container-type:inline-size;background:#fff;color:#0f2140;border-radius:18px;padding:18px 20px 20px;box-shadow:0 7px 0 color-mix(in srgb,var(--felt),#00361d 22%)}
 .boks h2{font-size:24px;line-height:1.15}.boks h2+fieldset{margin-top:14px}.boks label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;font-size:18px}.boks label{white-space:nowrap;flex-wrap:wrap}.boks output{font-weight:900;font-size:clamp(19px,8cqi,30px);letter-spacing:-.02em;white-space:nowrap}
 .seg.to{grid-template-columns:repeat(2,minmax(0,1fr))}.boks .seg{grid-template-columns:repeat(3,minmax(0,1fr))}.boks .seg.to{grid-template-columns:repeat(2,minmax(0,1fr))}.boks .seg label{display:block;white-space:normal}.boks .seg span{place-items:center;font-size:clamp(13px,4.5cqi,17px)}
 .boks .bars{margin-top:12px;gap:14px}.boks .bar i{background:#a9bddd}.boks .bar.best i{background:#0aa557}.boks .bar small{color:#47597a}
@@ -158,7 +161,7 @@ footer .w{display:grid;gap:12px}footer p{max-width:80ch}
 .alle{display:block;padding:0}.alle ul{list-style:none;margin:0 0 14px;padding:0 0 22px;border-bottom:1px solid #2f4268;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,155px),1fr));gap:8px 24px}@media(min-width:700px){.alle ul{grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:0 24px}}
 .alle a{display:flex;align-items:center;min-height:44px;font-size:17px;font-weight:700;line-height:1.2;text-decoration:none;color:#fff}.alle a:hover{text-decoration:underline}
 .boks input[type=date]{font:700 17px "Schibsted Grotesk","Grotesk reserve",sans-serif;min-height:46px;padding:0 10px;border:2px solid #8ea3c2;border-radius:8px;background:#fff;color:#0f2140;color-scheme:light}
-.kode{margin-top:16px;font-size:18px;font-weight:600}.kode b{display:inline-block;background:var(--skog);color:var(--gronn);padding:2px 10px 4px;border-radius:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kode{margin-top:16px;font-size:18px;font-weight:600}.kode a{display:inline-block;background:var(--skog);color:var(--gronn);padding:9px 14px 11px;border-radius:10px;font-weight:900;white-space:nowrap;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.kode a:hover{background:#000}
 .tab th[scope=row]{font-weight:600}
 
 @media(max-width:899px){.fjell .topp{display:none}}
@@ -169,9 +172,9 @@ footer .w{display:grid;gap:12px}footer p{max-width:80ch}
 @media(max-width:599px){.sat,.sky p span{display:none}.sky p{max-width:46%;line-height:1.3}.au{left:36%;width:84%}.sky .w{min-height:234px}nav{padding-block:8px}nav b{font-size:21px}nav .fb{font-size:15px;padding:0 13px 0 8px;gap:7px}}
 /* mobil: beløpet og den store knappen først, kalkulatoren rett under */
 @media(max-width:599px){#spar .res,#spar .handle{display:contents}#spar .svar{order:1}#spar .rek{order:2;margin:-4px 0 -12px}#spar .cta{order:3;margin-bottom:8px}#spar .inn{order:4}#spar .kvitt{order:5;margin-bottom:0}#lan{order:6}#spar .kopl{order:7;margin-top:-12px}#spar .vent{order:8}header:not(.lav) .w p{display:none}header:not(.lav) .w{min-height:208px}header:not(.lav) .hus{width:132px}header:not(.lav) h1{font-size:clamp(27px,8.2vw,40px)}
-.fast{padding-top:7px}.fast .w{display:grid;gap:5px;grid-template-columns:minmax(0,1fr);justify-content:stretch}.fast p{display:flex;justify-content:space-between;align-items:baseline;max-width:none}.fast a{max-width:none;min-height:62px;justify-content:space-between;padding:0 14px 2px 18px;border-radius:16px;font-size:clamp(26px,8vw,34px)}.fast svg{width:40px;height:40px}}
-@media(max-width:349px){nav b{font-size:19px}nav .fb{font-size:13px;padding:0 10px 0 6px;gap:5px}.du{font-size:26px}}
-@media(min-width:600px){.sky .w{min-height:304px}.inn{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:18px 20px 8px}.seg span{min-height:56px}}
+.fast{padding-top:7px}.fast .w{display:grid;gap:5px;grid-template-columns:minmax(0,1fr);justify-content:stretch}.fast p{display:flex;justify-content:space-between;align-items:baseline;max-width:none}.fast a{max-width:none;min-height:62px;justify-content:space-between;padding:0 14px 2px 18px;border-radius:16px;font-size:clamp(20px,7.7vw,34px)}.fast svg{width:40px;height:40px}}
+@media(max-width:349px){.fast a{font-size:6.9vw}nav b{font-size:19px}nav .fb{font-size:13px;padding:0 10px 0 6px;gap:5px}.du{font-size:26px}}
+@media(min-width:600px){.sky .w{min-height:276px}.inn{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:18px 20px 8px}.seg span{min-height:56px}}
 @media(min-width:760px){.veier,.sp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sp.tre{grid-template-columns:repeat(3,minmax(0,1fr))}.spar .felt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.two{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.feller{grid-template-columns:repeat(3,minmax(0,1fr))}.grp .w{grid-template-columns:minmax(0,1fr) auto}}
 @media(min-width:900px){
 .sky .w{min-height:clamp(260px,min(27vw,34vh),352px)}.hus{width:min(clamp(164px,27vw,330px),36vh)}
@@ -181,6 +184,8 @@ footer .w{display:grid;gap:12px}footer p{max-width:80ch}
 .seg{grid-template-columns:minmax(0,1fr)}.seg span{place-items:center start;padding:4px 18px;font-size:18px}
 .spar .felt{grid-template:auto/minmax(0,6fr) minmax(0,7fr)}.spar .jevn{grid-template:auto/minmax(0,5fr) minmax(0,7fr)}.linje{flex-wrap:wrap;gap:4px 10px}.linje label{flex-basis:100%}.linje input{font-size:52px}
 .tap{margin-top:0}}
+@media(min-width:600px) and (max-width:899.98px){.sky p span{display:none}}
+@media(min-width:900px) and (max-width:1199.98px){.lav h1{font-size:4.6vw;max-width:calc(100% - min(27vw,36vh) - 30px)}header:not(.lav) h1{font-size:4.4vw;max-width:none}.sky p{max-width:none}}
 @media(min-width:1200px){.fjell{height:40%}.sky .w{min-height:clamp(236px,33vh,330px)}.sky h1,.sky p{max-width:none}.sky h1{margin-top:clamp(2px,2.4vh,26px)}.lav h1{max-width:calc(100% - 370px)}}
 @media(min-width:900px) and (max-height:820px){.sat,.sky p{display:none}.lapp{font-size:56px}.du{font-size:38px}.seg span{min-height:46px}.inn{padding-top:16px;gap:10px}.cta{min-height:112px}}
 @media(min-width:900px) and (max-height:700px){header:not(.lav) .w{min-height:190px!important}header:not(.lav) .hus{width:190px}header:not(.lav) nav{padding-block:8px 4px}header:not(.lav) h1{font-size:44px;max-width:none;margin-top:2px}#spar .cta{min-height:104px}#spar .handle{margin-top:10px}.spar>.w{row-gap:14px}}
