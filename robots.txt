@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://utenfiber.no/sitemap.xml
