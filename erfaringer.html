@@ -128,8 +128,8 @@
 const T={hd:[13,'skjermer i full HD samtidig','skjerm',7],film:[4,'skjermer i 4K samtidig','skjerm',4],musikk:[60,'sanger i minuttet','note',15]};
 const last=()=>{const [n,hva,slag,k]=T[document.querySelector('[name=last]:checked').value];$('ant').textContent=n;$('hva').textContent=hva;
 $('rute').style.setProperty('--k',k);$('rute').innerHTML=`<i class="${slag}"></i>`.repeat(n);
-if(!ROLIG)[...$('rute').children].forEach((e,i)=>e.animate([{transform:'scale(0)'},{transform:'scale(1.2)',offset:.7},{transform:'none'}],{duration:140,delay:i*90/n,fill:'backwards'}));
-smell($('ant'),slag,1)};
+if(!ROLIG)[...$('rute').children].forEach((e,i)=>e.animate([{transform:'scale(0)'},{transform:'scale(1.2)',offset:.7},{transform:'none'}],{duration:240,delay:i*620/n,fill:'backwards',easing:'ease-out'}));
+smell($('ant'),slag,$('rute'))};
 alle('[name=last]',e=>e.addEventListener('change',last));
 const start=document.querySelector('[name=last]:checked');if(start.value!=='hd')last();
 }

@@ -37,20 +37,25 @@ function fast(){$('fast')?.classList.toggle('paa',sett1&&document.body.dataset.s
 const oye=new IntersectionObserver(es=>{sett1=true;for(const e of es)synlig[e.isIntersecting?'add':'delete'](e.target);fast()},{threshold:.9});
 alle('.cta,.grp .fb,footer',e=>oye.observe(e));
 
-// smellet: tallet spretter og mynter, noter eller skjermer spruter ut i samme øyeblikk som du trykker. Selve svaret venter aldri på dette
+// smellet: svaret står der med en gang, men pengene får tid til å fly. De kastes opp fra tallet og faller ned gjennom hele skjermen
 const ROLIG=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let lag;
+function kast(r,slag,n){
+  if(ROLIG||document.hidden||!document.body.animate)return;
+  if(!lag){lag=document.createElement('div');lag.className='smell';lag.setAttribute('aria-hidden','true');document.body.append(lag)}
+  const H=innerHeight,g=1.35*H,R=Math.random;
+  for(let i=0;i<n&&lag.childElementCount<120;i++){
+    const b=document.createElement('i');b.className=slag;b.style.setProperty('--n',i%3);if(slag==='mynt')b.textContent='kr';lag.append(b);
+    const s=.72+.56*R(),x=r.left+r.width*(.08+.84*R()),y=r.top+r.height*(.25+.5*R()),vx=(R()-.5)*Math.min(innerWidth*.95,820),vy=-(n<9?.45+.2*R():.6+.5*R())*H,v=(R()-.5)*560,
+      T=(-vy+Math.sqrt(vy*vy+2*g*(H-y+70)))/g,k=[];
+    for(let j=0;j<=24;j++){const t=T*j/24;k.push({opacity:1,transform:`translate(${x+vx*t}px,${y+vy*t+g*t*t/2}px) rotate(${v*t}deg) scale(${s*Math.min(1,.55+t*5)})`})}
+    b.animate(k,{duration:T*1000,delay:n<9?0:R()*320,fill:'forwards'}).onfinish=()=>b.remove()}}
 function smell(e,slag='mynt',trykk){
   if(trykk)try{navigator.vibrate?.(12)}catch{}
   if(ROLIG||document.hidden||!e?.animate)return;
-  e.animate([{transform:'scale(.84)'},{transform:'scale(1.07)',offset:.5},{transform:'none'}],{duration:170,easing:'ease-out'});
-  const r=e.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
-  document.querySelector('.smell')?.remove();
-  const lag=document.createElement('div');lag.className='smell';lag.setAttribute('aria-hidden','true');
-  for(let i=0;i<18;i++){const b=document.createElement('i');b.className=slag;if(slag==='mynt')b.textContent='kr';
-    b.style.cssText=`left:${r.left+r.width*(.1+.8*Math.random())}px;top:${r.top+r.height*(.3+.4*Math.random())}px;--n:${i%3}`;lag.append(b);
-    const x=(Math.random()-.5)*Math.min(innerWidth*.8,460),y=-70-Math.random()*150,v=(Math.random()-.5)*540;
-    b.animate([{transform:'scale(.5)',opacity:1},{transform:`translate(${x*.7}px,${y}px) rotate(${v*.6}deg)`,opacity:1,offset:.42,easing:'ease-in'},{transform:`translate(${x}px,${y+190}px) rotate(${v}deg)`,opacity:0}],{duration:520+Math.random()*260,easing:'cubic-bezier(.12,.85,.35,1)',fill:'forwards'})}
-  document.body.append(lag);setTimeout(()=>lag.remove(),820)}
+  e.animate([{transform:'scale(.84)'},{transform:'scale(1.07)',offset:.5},{transform:'none'}],{duration:190,easing:'ease-out'});
+  let r=e.getBoundingClientRect();if((r.bottom<20||r.top>innerHeight-20)&&trykk?.getBoundingClientRect)r=trykk.getBoundingClientRect(); // er tallet utenfor skjermen, kommer de fra det du trykket på
+  kast(r,slag,36)}
 document.addEventListener('touchstart',()=>{},{passive:true}); // gir :active med en gang på iPhone
 
 // sidene våre åpner med en gang: Chrome gjør dem klare når du holder over eller trykker på en lenke

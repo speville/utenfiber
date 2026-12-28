@@ -154,7 +154,7 @@ let d=std; try{d={...std,...JSON.parse(localStorage.getItem('utenfiber3')||'{}')
 const q=new URLSearchParams(location.search);if(std.naa[q.get('sted')])d.sted=q.get('sted');if(+q.get('pris')>0)d.naa={...d.naa,[d.sted]:Math.min(5000,+q.get('pris'))};
 
 // det store tallet svarer i samme øyeblikk. Bredden regnes ut fra sifrene i skrifttypen, så tallet ikke hopper når den er lastet
-let erTall=true;
+let erTall=true,spart=0,forrige=0,sist=0;
 const EM=[.613,.397,.574,.582,.633,.604,.592,.573,.609,.595];
 function pass(t){$('kr').style.setProperty('--m',(erTall?[...tall(t)].reduce((a,c)=>a+(EM[c]??.121),.541):$('mal').getBoundingClientRect().width/100||3).toFixed(3))}
 
@@ -171,7 +171,7 @@ function tegn(){
     :[kjopt('Roaming 100 GB',PRIS.r100,'Lav fart når 100 GB er brukt'),kjopt('Roaming ubegrenset',PRIS.rub,'For daglig bruk og strømming')];
   const b=rows.reduce((p,c)=>c.sum<p.sum?c:p), now=naa*12*y, diff=now-b.sum, pst=Math.round(diff/now*100), aar=y===1?'ett år':y+' år', navn=`Starlink ${b.plan} og ${b.utstyr}`;
   const st=fib?'fiber':!naa?'pris':diff>0?'spar':'nei', ok=st==='spar';
-  document.body.dataset.state=ok?'spar':'nei';
+  document.body.dataset.state=ok?'spar':'nei';spart=ok?diff:0;
   document.body.style.setProperty('--pct',ok?diff/now:0);
   const [du,stor,med]={
     spar:['Du sparer',diff,`på ${aar} med Starlink ${b.kjop||aktiv?b.plan:`til ${kr(b.p)}/mnd.`} i stedet for ${kr(naa)}${b.kjop||aktiv?'/mnd.':''}`],
@@ -208,15 +208,20 @@ function tegn(){
 const pris=()=>{$('naa').value=$('naar').value=d.naa[d.sted];if(d.sted==='hjem'){$('lev').value=d.naa.hjem;if(!$('lev').value)$('lev').value=''}};
 document.querySelector(`[name=sted][value="${d.sted}"]`).checked=true;pris();
 $('mnd').value=d.mnd;$('aar').value=d.aar;$('vent').value=d.vent;$('sett').value=d.sett??SETT;$('fib').checked=d.fib;
-document.addEventListener('input',({target:t})=>{if(t.name==='sted'){d.sted=t.value;pris()}else if(t===$('lev')){if(t.value)$('naa').value=$('naar').value=t.value}else if(t===$('naar')||t===$('naa')){$('lev').value='';if(t===$('naar'))$('naa').value=t.value;else $('naar').value=t.value||200}tegn();if(t.name==='sted'||t===$('lev'))jubel(1)});
+document.addEventListener('input',({target:t})=>{if(t.name==='sted'){d.sted=t.value;pris()}else if(t===$('lev')){if(t.value)$('naa').value=$('naar').value=t.value}else if(t===$('naar')||t===$('naa')){$('lev').value='';if(t===$('naar'))$('naa').value=t.value;else $('naar').value=t.value||200}tegn();if(t.name==='sted'||t===$('lev'))jubel(t.closest('label')||t);
+  // drar du glideren mot mer spart, spretter det mynter fra den
+  if(t.type==='range'&&spart>forrige&&performance.now()-sist>90){sist=performance.now();const r=t.getBoundingClientRect();kast({left:r.left+(r.width-28)*(t.value-t.min)/(t.max-t.min)-6,top:r.top-8,width:40,height:20},'mynt',3)}forrige=spart});
 // mynter når du velger noe eller slipper glideren, og én gang når siden åpner
 const jubel=trykk=>{if(document.body.dataset.state==='spar')smell($('kr'),'mynt',trykk)};
-document.addEventListener('change',({target:t})=>{if(t.type==='range'||t===$('naa'))jubel(1)});
+document.addEventListener('change',({target:t})=>{if(t.type==='range'||t===$('naa'))jubel(t)});
 $('f').addEventListener('submit',e=>e.preventDefault());
 const del=navigator.share&&matchMedia('(pointer:coarse)').matches, kopTxt=del?'Del regnestykket':'Kopier regnestykket';$('kop').textContent=kopTxt;
 $('kop').addEventListener('click',async()=>{if(del)try{return await navigator.share({text:delt})}catch(e){if(e.name==='AbortError')return}
   let ok=1;try{await navigator.clipboard.writeText(delt)}catch{ok=0}$('kop').textContent=ok?'Kopiert':'Kunne ikke kopiere';setTimeout(()=>$('kop').textContent=kopTxt,1800)});
-tegn();document.prerendering?document.addEventListener('prerenderingchange',()=>jubel(),{once:true}):jubel();
+tegn();forrige=spart;
+// første gang venter myntene til du faktisk ser siden
+const velkommen=()=>document.hidden?document.addEventListener('visibilitychange',velkommen,{once:true}):setTimeout(()=>jubel(),500);
+document.prerendering?document.addEventListener('prerenderingchange',velkommen,{once:true}):velkommen();
 document.fonts?.ready.then(()=>{if(!erTall)pass()});
 }
 </script>

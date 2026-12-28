@@ -171,8 +171,8 @@ footer .w{display:grid;gap:12px}footer p{max-width:80ch}
 .note{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 3l12-2v15.5a4 4 0 1 1-3-3.9V6.6L12 7.7v11.8a4 4 0 1 1-3-3.9z'/%3E%3C/svg%3E")}
 .skjerm,.note{-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
 /* smellet */
-.smell{position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none}.smell i{position:absolute;width:30px;height:30px;margin:-15px;font-style:normal}
-.smell .mynt{display:grid;place-items:center;border-radius:50%;background:#ffe135;color:#04301b;font-size:13px;font-weight:900;letter-spacing:-.04em;box-shadow:inset 0 0 0 2.5px #04301b}
+.smell{--s:clamp(42px,3.6vw,56px);position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none}.smell i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s)*-.5);font-style:normal;opacity:0}
+.smell .mynt{display:grid;place-items:center;border-radius:50%;background:#ffe135;color:#04301b;font-size:calc(var(--s)*.43);font-weight:900;letter-spacing:-.04em;box-shadow:inset 0 0 0 calc(var(--s)*.08) #04301b}
 .smell .note,.smell .skjerm{background:color-mix(in srgb,#ffd60a calc((var(--n) - 1)*100%),#04301b)}
 .seg label,.cta,.fast a{-webkit-tap-highlight-color:transparent}.fast a:active{transform:translateY(3px)}
 .seg label:active span{transform:scale(.95)}
