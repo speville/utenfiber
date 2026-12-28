@@ -8,9 +8,9 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 "Schibsted Grotesk","Grotesk reserve",system-ui,sans-serif;overflow-x:clip}
 body[data-state=nei]{--felt:#cddaf1;--fink:#0f2140}
 h1,h2,h3{margin:0;font-weight:900;letter-spacing:-.022em;line-height:1.04;text-wrap:balance}
-h1{font-size:clamp(30px,min(9vw,24px + 2.6vw),56px);max-width:12ch}
+h1{font-size:clamp(30px,min(9vw,24px + 2.6vw),56px);max-width:7.775em}
 h2{font-size:clamp(28px,3.5vw,42px)}h3{font-size:21px;letter-spacing:-.01em;line-height:1.2}
-p{margin:0;max-width:62ch}a{color:inherit}
+p{margin:0;max-width:37.901em}a{color:inherit}
 .w{width:min(1200px,100% - 32px);margin-inline:auto}
 :focus-visible{outline:3px solid #0b57d0;outline-offset:3px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -24,14 +24,14 @@ p{margin:0;max-width:62ch}a{color:inherit}
 .kant{left:0;bottom:-1px;width:100%;height:var(--k)}
 .kant .f{fill:var(--felt);transition:fill .12s}.kant .s{fill:color-mix(in srgb,var(--felt),#00361d 22%);transition:fill .12s}
 .hus{right:max(10px,50% - 600px);bottom:calc(var(--k)*.16);width:clamp(164px,27vw,330px);height:auto}
-.lav h1{max-width:17ch}.lav p{max-width:34ch}
+.lav h1{max-width:11.014em}.lav p{max-width:20.784em}
 /* luften nederst holder teksten unna snøen, så toppen vokser når overskriften er lang */
 .sky .w{display:flex;flex-direction:column;min-height:clamp(256px,27vw,352px);padding-bottom:calc(var(--k)*.88 + 10px)}
 nav{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:12px}
 nav b a{text-decoration:none}
 nav b{font-size:23px;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
 .sky h1{margin-top:clamp(4px,1.5vw,20px)}
-.sky p{margin-top:10px;max-width:35ch;font-size:clamp(16px,1.6vw,20px);line-height:1.4}
+.sky p{margin-top:10px;max-width:21.395em;font-size:clamp(16px,1.6vw,20px);line-height:1.4}
 .fb{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px 0 10px;border-radius:22px;background:#fff;color:#0f2140;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
 .fb svg{color:var(--fb);flex:none}.fb:not([href]){cursor:default}
 
@@ -49,7 +49,7 @@ fieldset{border:0;margin:0;padding:0}
 .seg input:focus-visible+span{outline:3px solid #0b57d0;outline-offset:2px}
 .linje{display:flex;align-items:baseline;gap:8px}
 .linje label{margin-right:auto}
-.linje input{font:900 32px/1 "Schibsted Grotesk","Grotesk reserve",sans-serif;letter-spacing:-.02em;width:4.3ch;padding:2px 4px;text-align:right;color:var(--skog);background:#d9f8e7;border:0;border-bottom:3px solid var(--skog);border-radius:6px 6px 0 0;appearance:textfield;-moz-appearance:textfield}
+.linje input{font:900 32px/1 "Schibsted Grotesk","Grotesk reserve",sans-serif;letter-spacing:-.02em;width:2.786em;padding:2px 4px;text-align:right;color:var(--skog);background:#d9f8e7;border:0;border-bottom:3px solid var(--skog);border-radius:6px 6px 0 0;appearance:textfield;-moz-appearance:textfield}
 input::-webkit-inner-spin-button{appearance:none;margin:0}
 input[type=range]{--r:.5;-webkit-appearance:none;appearance:none;display:block;width:100%;height:46px;margin:0;background:none;cursor:grab}
 input[type=range]:active{cursor:grabbing}
@@ -118,7 +118,7 @@ details[open]>summary::before{transform:rotate(225deg) translate(-2px,-2px)}
 .veier a{display:flex;justify-content:space-between;align-items:center;gap:18px;height:100%;padding:18px 0 20px;border-top:3px solid var(--ink);text-decoration:none;font-weight:900;font-size:clamp(20px,2vw,25px);line-height:1.15;letter-spacing:-.018em}
 .veier small{display:block;margin-top:5px;font-weight:400;font-size:16px;line-height:1.4;letter-spacing:0;color:var(--soft)}
 .veier svg{flex:none;width:34px;height:34px;transition:transform .15s}.veier a:hover svg{transform:translateX(5px)}
-.kort{max-width:24ch;font-size:clamp(25px,3.4vw,42px);font-weight:900;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
+.kort{max-width:15.55em;font-size:clamp(25px,3.4vw,42px);font-weight:900;letter-spacing:-.025em;line-height:1.12;text-wrap:balance}
 .spar .felt{display:grid;grid-template-columns:minmax(0,1fr);gap:26px clamp(32px,5vw,72px);align-items:center;padding-top:clamp(12px,2vw,26px)}
 .bol .boks{border:1.5px solid light-dark(#cdd8e9,#0000)}.boks{container-type:inline-size;background:#fff;color:#0f2140;border-radius:18px;padding:18px 20px 20px;box-shadow:0 7px 0 color-mix(in srgb,var(--felt),#00361d 22%)}
 .boks h2{font-size:24px;line-height:1.15}.boks h2+fieldset{margin-top:14px}.boks label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:700;font-size:18px}.boks label{white-space:nowrap;flex-wrap:wrap}.boks output{font-weight:900;font-size:clamp(19px,8cqi,30px);letter-spacing:-.02em;white-space:nowrap}
@@ -136,7 +136,7 @@ details[open]>summary::before{transform:rotate(225deg) translate(-2px,-2px)}
 .tab thead td{border:0}.tab thead th{border:0;font-weight:900;font-size:19px;letter-spacing:-.01em;padding-top:0}.tab tbody th{font-weight:600;color:var(--soft);width:27%}
 .tab .nei{font-weight:800;color:light-dark(#b3261e,#ff9b90)}.tab .ja{font-weight:800;color:light-dark(#04713a,#4fe59a)}
 .sp{display:grid;gap:30px clamp(36px,6vw,88px);margin-top:26px}.sp h3{margin-bottom:7px}
-.kilde{margin-top:22px;font-size:15px;color:var(--soft);max-width:78ch}
+.kilde{margin-top:22px;font-size:15px;color:var(--soft);max-width:47.681em}
 .tegn{width:100%;height:auto;border-radius:18px;display:block}
 .b{font:700 17px "Schibsted Grotesk","Grotesk reserve",sans-serif;min-height:50px;padding:0 20px;border-radius:10px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
 .pale{background:var(--pale)}
@@ -148,7 +148,7 @@ details[open]>summary::before{transform:rotate(225deg) translate(-2px,-2px)}
 .grp p{margin-top:12px;font-size:18px}
 .grp .fb{min-height:60px;border-radius:30px;padding:0 26px 0 16px;font-size:19px}
 footer{background:#0a1730;color:#cfdbf0;padding-block:36px 44px;font-size:15px}
-footer .w{display:grid;gap:12px}footer p{max-width:80ch}
+footer .w{display:grid;gap:12px}footer p{max-width:48.904em}
 
 .fast{position:fixed;inset:auto 0 0;z-index:9;background:var(--skog);color:#fff;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));transform:translateY(105%);visibility:hidden;transition:transform .16s,visibility .16s}
 .fast.paa{transform:none;visibility:visible}
@@ -182,7 +182,7 @@ footer .w{display:grid;gap:12px}footer p{max-width:80ch}
 /* tabeller på mobil: radens navn over, og svarene ved siden av hverandre under. --k er antall svar per rad */
 @media(max-width:599px){.tab{font-size:16px}.tab,.tab thead,.tab tbody{display:block}.tab tr{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:4px 16px;padding:13px 0;border-top:1px solid var(--line)}
 .tab thead tr{border:0;padding-top:0}.tab thead td{display:none}.tab th,.tab td{border:0;padding:0;overflow-wrap:break-word;hyphens:auto}.tab thead th{font-size:16px}.tab tbody th{grid-column:1/-1;width:auto}.tab.pris tr{grid-template-columns:78px minmax(0,1fr)}
-.lav h1{max-width:12ch}.lav .w{min-height:214px!important}.lav .hus{width:132px}}
+.lav h1{max-width:7.775em}.lav .w{min-height:214px!important}.lav .hus{width:132px}}
 @media(max-width:599px){.sat,.sky p span{display:none}.sky p{max-width:46%;line-height:1.3}.au{left:36%;width:84%}.sky .w{min-height:234px}nav{padding-block:8px}nav b{font-size:21px}nav .fb{font-size:15px;padding:0 13px 0 8px;gap:7px}}
 /* mobil: beløpet og den store knappen først, kalkulatoren rett under */
 @media(max-width:599px){#spar .res,#spar .handle{display:contents}#spar .svar{order:1}#spar .rek{order:2;margin:-4px 0 -12px}#spar .cta{order:3;margin-bottom:8px}#spar .inn{order:4}#spar .kvitt{order:5;margin-bottom:0}#lan{order:6}#spar .kopl{order:7;margin-top:-12px}#spar .vent{order:8}header:not(.lav) .w p{display:none}header:not(.lav) .w{min-height:208px}header:not(.lav) .hus{width:132px}header:not(.lav) h1{font-size:clamp(27px,8.2vw,40px)}
