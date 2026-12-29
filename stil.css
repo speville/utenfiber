@@ -45,6 +45,7 @@ fieldset{border:0;margin:0;padding:0}
 .seg label{position:relative;cursor:pointer}
 .seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .seg span{display:grid;place-items:center;text-align:center;height:100%;min-height:48px;padding:4px;border-radius:10px;background:#e6eef9;font-weight:700;font-size:16px;line-height:1.1}
+.ik span{align-content:center;gap:4px}.ik svg{height:24px;width:auto;fill:#1b4c8d}.ik input:checked+span svg{fill:#ffe135}
 .seg input:checked+span{background:var(--skog);color:#fff}
 .seg input:focus-visible+span{outline:3px solid #0b57d0;outline-offset:2px}
 .linje{display:flex;align-items:baseline;gap:8px}
@@ -195,7 +196,7 @@ footer .w{display:grid;gap:12px}footer p{max-width:48.904em}
 .spar>.w{grid-template:"f r" auto "t r" 1fr/minmax(300px,4fr) minmax(0,8fr);row-gap:28px}.inn{grid-area:f;align-self:start}.res{grid-area:r}.vent{grid-area:t}
 [data-state=nei] .vent{display:none}
 .inn{grid-template-columns:minmax(0,1fr);padding:22px 22px 12px;gap:18px}
-.seg{grid-template-columns:minmax(0,1fr)}.seg span{place-items:center start;padding:4px 18px;font-size:18px}
+.seg{grid-template-columns:minmax(0,1fr)}.seg span{place-items:center start;padding:4px 18px;font-size:18px}.ik span{grid-template-columns:46px auto;justify-content:start;gap:12px;padding-left:14px}.ik svg{justify-self:center}
 .spar .felt{grid-template:auto/minmax(0,6fr) minmax(0,7fr)}.spar .jevn{grid-template:auto/minmax(0,5fr) minmax(0,7fr)}.linje{flex-wrap:wrap;gap:4px 10px}.linje label{flex-basis:100%}.linje input{font-size:52px}
 .tap{margin-top:0}}
 @media(min-width:600px) and (max-width:899.98px){.sky p span{display:none}}
